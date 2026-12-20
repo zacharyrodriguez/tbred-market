@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T-Bred Market</title>
+<meta name="description" content="Buy, sell and give away dorm stuff with other Skidmore students. @skidmore.edu accounts only, no fees.">
+<meta name="theme-color" content="#006a52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006a52'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23fff' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon.png">
+<!-- Link previews (GroupMe, iMessage, Slack, etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="T-Bred Market: the campus marketplace, just for Skidmore">
+<meta property="og:description" content="Buy, sell and give away dorm stuff with other Skidmore students. @skidmore.edu only, no fees.">
+<meta property="og:url" content="https://tbredmarket.app/">
+<meta property="og:image" content="https://tbredmarket.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --garnet:#006a52; --garnet-2:#00563f; --ink:#1d1a1b; --muted:#6f6668;
+    --line:#ebe3df; --bg:#faf7f4; --card:#fff; --soft:#f3ece8; --r:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+  button,input,select,textarea{font:inherit;color:inherit}
+  [hidden]{display:none!important}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(250,247,244,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+  .logo{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+  .logo .name{display:flex;flex-direction:column;line-height:1.05}
+  .logo .name b{font-size:21px;font-weight:600;letter-spacing:-.01em}
+  .logo .name small{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .mark{width:30px;height:30px;border-radius:9px;background:var(--garnet);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:700}
+  nav{display:flex;gap:2px;margin-left:10px}
+  nav button{background:none;border:0;padding:8px 12px;border-radius:999px;cursor:pointer;color:var(--muted);font-weight:500}
+  nav button.on{color:var(--ink);background:var(--soft)}
+  .spacer{flex:1}
+  .who{color:var(--muted);font-size:13px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn{border:0;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;background:var(--garnet);color:#fff;transition:background .15s,transform .05s;white-space:nowrap}
+  .btn:hover{background:var(--garnet-2)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--soft)}
+  .btn.quiet{background:transparent;color:var(--muted);padding:8px 10px}
+  .btn.quiet:hover{color:var(--ink);background:none}
+  .btn[disabled]{opacity:.55;cursor:default}
+
+  main{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
+
+  /* auth */
+  .hero{min-height:calc(100vh - 140px);display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;max-width:1000px;margin:0 auto}
+  .hero h1{font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;font-weight:600}
+  .hero h1 em{color:var(--garnet);font-style:italic}
+  .hero p.lede{font-size:18px;color:var(--muted);max-width:30em;margin:0 0 26px}
+  .points{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:var(--muted)}
+  .points li::before{content:"—";color:var(--garnet);margin-right:10px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 20px 40px -24px rgba(60,20,25,.25)}
+  .panel h2{margin:0 0 6px;font-size:24px;font-weight:600}
+  .panel .hint{color:var(--muted);font-size:14px;margin:0 0 20px}
+  label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+  .field{margin-bottom:16px}
+  input[type=text],input[type=email],input[type=number],input[type=search],select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;outline:none;transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus,textarea:focus{border-color:var(--garnet);box-shadow:0 0 0 3px rgba(122,31,43,.12)}
+  textarea{resize:vertical;min-height:96px}
+  .panel .btn{width:100%;padding:12px}
+  .msg{font-size:14px;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+  .msg.err{background:#fbeaea;color:#8a1c1c}
+  .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .gbtn:hover{background:var(--soft)!important}
+  .emailalt{margin-top:18px;font-size:14px}
+  .emailalt summary{cursor:pointer;color:var(--muted);text-align:center;list-style:none}
+  .emailalt summary::-webkit-details-marker{display:none}
+  .emailalt summary:hover{color:var(--ink)}
+  .emailalt[open] summary{margin-bottom:14px}
+  .demo-note{font-size:12px;color:var(--muted);margin-top:16px;text-align:center}
+
+  /* toolbar */
+  .toolbar{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+  .search{position:relative;flex:1}
+  .search input{padding-left:38px;border-radius:999px;background:#fff}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .toolbar select{width:auto;border-radius:999px;padding:10px 14px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap;font-size:14px;color:var(--muted)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .section-title{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 16px}
+  .section-title h2{margin:0;font-size:28px;font-weight:600;letter-spacing:-.01em}
+  .count{color:var(--muted);font-size:14px}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:26px 20px}
+  .card{cursor:pointer;min-width:0}
+  .ph{aspect-ratio:4/3;background:var(--soft);border-radius:var(--r);overflow:hidden;position:relative}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  .card:hover .ph img{transform:scale(1.03)}
+  .placeholder{width:100%;height:100%;display:grid;place-items:center;font-size:56px;color:rgba(29,26,27,.28)}
+  .badge{position:absolute;top:10px;left:10px;background:rgba(29,26,27,.85);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+  .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+  .price{font-weight:700;font-size:16px}
+  .ago{color:var(--muted);font-size:12px}
+  .card h3{margin:2px 0 2px;font-size:15px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sub{margin:0;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .empty{text-align:center;color:var(--muted);padding:70px 20px;border:1px dashed var(--line);border-radius:20px}
+  .empty h3{color:var(--ink);font-size:22px;margin:0 0 6px;font-weight:600}
+
+  /* dialogs */
+  dialog{border:0;padding:0;border-radius:22px;width:min(880px,calc(100vw - 24px));max-height:calc(100vh - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(29,20,22,.45);backdrop-filter:blur(2px)}
+  .dlg-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:20px;line-height:1;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .detail{display:grid;grid-template-columns:1.15fr 1fr;min-height:420px}
+  .gallery{background:var(--soft);display:flex;flex-direction:column}
+  .gallery .main{flex:1;min-height:320px;display:grid;place-items:center;overflow:hidden}
+  .gallery .main img{width:100%;height:100%;object-fit:cover;max-height:560px}
+  .thumbs{display:flex;gap:8px;padding:10px}
+  .thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.6;border:2px solid transparent}
+  .thumbs img.on{opacity:1;border-color:var(--garnet)}
+  .info{padding:30px;overflow:auto;max-height:calc(100vh - 32px)}
+  .info h2{margin:0 0 6px;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+  .info .big{font-size:22px;font-weight:700;margin:0 0 14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .tag{font-size:12px;background:var(--soft);padding:4px 10px;border-radius:999px;color:var(--muted)}
+  .desc{white-space:pre-wrap;margin:0 0 22px}
+  .seller{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);margin-bottom:18px}
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--garnet);color:#fff;display:grid;place-items:center;font-weight:700}
+  .seller small{display:block;color:var(--muted)}
+  .actions{display:flex;flex-wrap:wrap;gap:8px}
+  .actions .btn{flex:1}
+  .safety{font-size:12px;color:var(--muted);margin-top:16px}
+  .contact{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+  .contact .addr{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+  .contact .addr code{flex:1;font:600 14px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:all}
+  .contact .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .contact .opts a{text-align:center;text-decoration:none;font-size:14px}
+  .contact .note{font-size:12px;color:var(--muted);margin:10px 0 0}
+
+  .sellform{padding:30px}
+  .sellform h2{margin:0 0 4px;font-size:28px;font-weight:600}
+  .sellform .hint{color:var(--muted);margin:0 0 22px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .drop{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;background:var(--bg)}
+  .drop:hover{border-color:var(--garnet)}
+  .previews{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .previews div{position:relative}
+  .previews img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+  .previews button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;font-size:13px;line-height:1}
+  .check{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;margin-top:8px}
+  .formfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:all .25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .navbadge{display:inline-block;min-width:18px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--garnet);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+  .navbadge:empty{display:none}
+  .linkbtn{background:none;border:0;padding:0;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-top:12px}
+  .linkbtn:hover{color:var(--garnet)}
+  a{color:var(--garnet)}
+  .modbar{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:16px;padding:12px 14px;border-radius:12px;background:#f6efe3;font-size:13px}
+  .reps{display:grid;gap:14px}
+  .rep{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+  .rep .ph{aspect-ratio:1;border-radius:10px}
+  .rep .placeholder{font-size:30px}
+  .rep strong{font-size:16px}
+  .rep ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+  .rep li{margin-bottom:4px}
+  .rep-act{display:flex;flex-direction:column;gap:6px}
+  .rules{padding:34px;max-width:680px}
+  .rules h2{margin:0 0 6px;font-size:30px;font-weight:600}
+  .rules h3{margin:22px 0 6px;font-size:16px}
+  .rules ul{margin:0;padding-left:20px}
+  .rules li{margin-bottom:5px}
+  .rules p{margin:0 0 8px}
+  .smalldlg{width:min(480px,calc(100vw - 24px))}
+  .reasons{display:grid;gap:8px;margin-bottom:14px}
+  .reasons label{display:flex;gap:10px;align-items:center;font-weight:500;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;margin:0}
+  .reasons label:has(input:checked){border-color:var(--garnet);background:#fbf4f4}
+  @media (max-width:640px){ .rep{grid-template-columns:64px 1fr} .rep-act{grid-column:1/-1;flex-direction:row;flex-wrap:wrap} }
+  .fbbtn{position:fixed;right:18px;bottom:18px;z-index:15;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 6px 20px -8px rgba(60,20,25,.35)}
+  .fbbtn:hover{border-color:var(--garnet);color:var(--garnet)}
+  .chipset{display:flex;flex-wrap:wrap;gap:8px}
+  .chipset label{margin:0;font-weight:500;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;background:#fff}
+  .chipset input{position:absolute;opacity:0;pointer-events:none}
+  .chipset label:has(input:checked){border-color:var(--garnet);background:#fbf4f4;color:var(--garnet)}
+  .stars{display:flex;gap:6px}
+  .stars button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+  .stars button.on{background:var(--garnet);border-color:var(--garnet);color:#fff}
+  footer{max-width:1120px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12px;text-align:center}
+
+  @media (max-width:800px){
+    .hero{grid-template-columns:1fr;gap:30px;min-height:auto;padding-top:10px}
+    .detail{grid-template-columns:1fr}
+    .gallery .main{min-height:240px;max-height:340px}
+    .info{max-height:none}
+    dialog{overflow:auto}
+    .who{display:none}
+    nav{margin-left:0}
+    .row{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .bar{flex-wrap:wrap;gap:8px}
+    nav{order:3;width:100%}
+    .logo{font-size:19px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+    .bar{padding:10px 16px}
+    .logo{gap:8px}
+    .logo .name b{font-size:18px}
+    .mark{width:28px;height:28px}
+    #userArea{gap:2px!important}
+    #userArea .btn.quiet{font-size:13px;padding:8px 6px}
+    #sellBtn{padding:8px 14px}
+    main{padding:20px 16px 70px}
+    #sort{display:none}
+    .toolbar{flex-wrap:wrap;gap:8px}
+    .search{flex-basis:100%}
+    #hallFilter{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo serif" id="home"><span class="mark" data-b="mark">T</span><span class="name"><b data-b="market">T-Bred Market</b><small>of <span data-b="network">Student Markets</span></small></span></div>
+    <nav id="nav" hidden>
+      <button data-view="browse" class="on">Browse</button>
+      <button data-view="mine">My listings</button>
+      <button data-view="reports" id="reportsTab" hidden>Reports<span class="navbadge" id="repCount"></span></button>
+    </nav>
+    <div class="spacer"></div>
+    <div id="userArea" hidden style="display:flex;align-items:center;gap:8px">
+      <span class="who" id="who"></span>
+      <button class="btn quiet" id="signOut">Sign out</button>
+      <button class="btn" id="sellBtn">+ Sell</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Sign in -->
+  <section id="auth" hidden>
+    <div class="hero">
+      <div>
+        <h1 class="serif">The campus marketplace, <em>just for <span data-b="school">Skidmore</span>.</em></h1>
+        <p class="lede">Buy and sell furniture, textbooks, mini-fridges and everything in between — with students down the hall, not strangers across town.</p>
+        <ul class="points">
+          <li>Only verified @<span data-b="domain">skidmore.edu</span> accounts can join</li>
+          <li>Pick up anywhere on campus</li>
+          <li>No fees, no shipping, no hassle</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2 class="serif">Sign in</h2>
+        <p class="hint">Use your <span data-b="school">Skidmore</span> Google account (your @<span data-b="domain">skidmore.edu</span> email). No new password needed.</p>
+        <button class="btn gbtn" id="googleBtn" type="button">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.7l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+        <details class="emailalt" id="emailAlt">
+          <summary>Or get a sign-in link by email</summary>
+        <form id="authForm" novalidate>
+          <div class="field">
+            <label for="email"><span data-b="school">Skidmore</span> email</label>
+            <input type="email" id="email" placeholder="yourname@skidmore.edu" autocomplete="email" required>
+          </div>
+          <button class="btn" id="authBtn">Send sign-in link</button>
+        </form>
+        </details>
+        <div id="authMsg" class="msg" hidden></div>
+        <form id="codeForm" novalidate hidden style="margin-top:14px">
+          <div class="field">
+            <label for="code">Or type the code from the email</label>
+            <input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="letter-spacing:.25em;font-size:18px;text-align:center">
+          </div>
+          <button class="btn" id="codeBtn">Sign in with code</button>
+        </form>
+        <div class="demo-note">By signing in, you agree to the <a href="#" data-open-rules>community rules</a>.</div>
+        <div class="demo-note" id="demoNote" hidden>Demo mode: nothing is saved. "Continue with Google" signs you in as a sample student.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="app" hidden>
+    <div class="toolbar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Search mini-fridge, ECO 101, lamp…">
+      </div>
+      <select id="hallFilter" aria-label="Residence hall"></select>
+      <select id="sort" aria-label="Sort">
+        <option value="new">Newest</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="section-title">
+      <h2 class="serif" id="viewTitle">Fresh on campus</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="reps" id="reportsList" hidden></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+</main>
+
+<footer><span id="footText"></span> · <a href="#" data-open-rules>Rules &amp; safety</a> · <a href="#" data-open-feedback>Send feedback</a></footer>
+<button class="fbbtn" type="button" data-open-feedback>Feedback</button>
+
+<!-- Listing detail -->
+<dialog id="detailDlg"><button class="dlg-close" data-close aria-label="Close">×</button><div id="detailBody"></div></dialog>
+
+<!-- Sell form -->
+<dialog id="sellDlg">
+  <button class="dlg-close" data-close aria-label="Close">×</button>
+  <form class="sellform" id="sellForm" novalidate>
+    <h2 class="serif" id="sellTitle">List an item</h2>
+    <p class="hint">Good photos and an honest description sell things fast.</p>
+    <div class="field">
+      <label>Photos <span style="font-weight:400;color:var(--muted)">(up to 4)</span></label>
+      <div class="drop" id="drop">Click to add photos</div>
+      <input type="file" id="files" accept="image/*" multiple hidden>
+      <div class="previews" id="previews"></div>
+    </div>
+    <div class="field">
+      <label for="f-title">Title</label>
+      <input type="text" id="f-title" maxlength="80" placeholder="e.g., Mini-fridge, 3.1 cu ft" required>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="f-price">Price ($)</label>
+        <input type="number" id="f-price" min="0" max="10000" step="1" placeholder="25">
+        <label class="check"><input type="checkbox" id="f-free"> Free</label>
+      </div>
+      <div class="field">
+        <label for="f-cat">Category</label>
+        <select id="f-cat"></select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="f-cond">Condition</label>
+        <select id="f-cond">
+          <option>New</option><option>Like new</option><option selected>Good</option><option>Fair</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-hall">Where you live</label>
+        <select id="f-hall"></select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="f-loc">Pickup spot <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <input type="text" id="f-loc" maxlength="80" placeholder="e.g., Case Center">
+    </div>
+    <div class="field">
+      <label for="f-desc">Description</label>
+      <textarea id="f-desc" maxlength="2000" placeholder="Size, age, any wear, when you're around for pickup…"></textarea>
+    </div>
+    <div class="field">
+      <label for="f-name">Name shown to buyers</label>
+      <input type="text" id="f-name" maxlength="60" placeholder="First name and last initial">
+    </div>
+    <label class="check" style="margin:0 0 14px"><input type="checkbox" id="f-agree"> <span>This item follows the <a href="#" data-open-rules>community rules</a>. It isn't prohibited and isn't college property.</span></label>
+    <div id="sellMsg" class="msg err" hidden></div>
+    <div class="formfoot">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button class="btn" id="publishBtn">Publish listing</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Report -->
+<dialog id="reportDlg" class="smalldlg">
+  <button class="dlg-close" data-close aria-label="Close">×</button>
+  <form class="sellform" id="reportForm" novalidate>
+    <h2 class="serif">Report listing</h2>
+    <p class="hint">Reports go to the moderators and are never shown to the seller.</p>
+    <div class="reasons">
+      <label><input type="radio" name="reason" value="Prohibited item"> Prohibited item or college property</label>
+      <label><input type="radio" name="reason" value="Scam or misleading"> Scam or misleading</label>
+      <label><input type="radio" name="reason" value="Offensive or inappropriate"> Offensive or inappropriate</label>
+      <label><input type="radio" name="reason" value="Spam or duplicate"> Spam or duplicate</label>
+      <label><input type="radio" name="reason" value="Other"> Something else</label>
+    </div>
+    <div class="field"><label for="r-details">Details <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <textarea id="r-details" maxlength="500" style="min-height:70px"></textarea></div>
+    <div id="reportMsg" class="msg err" hidden></div>
+    <div class="formfoot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" id="reportBtn">Send report</button></div>
+  </form>
+</dialog>
+
+<!-- Rules -->
+<dialog id="rulesDlg">
+  <button class="dlg-close" data-close aria-label="Close">×</button>
+  <div class="rules">
+    <h2 class="serif">Community rules &amp; safety</h2>
+    <p style="color:var(--muted)">Short version: be honest, be safe, and only sell what's yours to sell.</p>
+
+    <h3>Who can use <span data-b="market">T-Bred Market</span></h3>
+    <p>Anyone with an active @<span data-b="domain">skidmore.edu</span> email: students, faculty and staff. Your name and <span data-b="school">Skidmore</span> email are visible to other signed-in members so buyers can reach you.</p>
+
+    <h3>Not allowed</h3>
+    <ul>
+      <li>Alcohol, tobacco, vapes, cannabis, drugs or paraphernalia</li>
+      <li>Prescription or over-the-counter medications</li>
+      <li>Weapons of any kind (including replicas), fireworks or hazardous materials</li>
+      <li>Items not allowed in residence halls under <span data-b="school">Skidmore</span> housing policy (for example candles, halogen lamps or open-coil appliances)</li>
+      <li><strong>College property</strong>, such as dorm furniture, mattresses or equipment that belongs to <span data-b="schoolFull">Skidmore College</span></li>
+      <li>Academic work: papers, exams, answers or homework help for graded work</li>
+      <li>Stolen, counterfeit or recalled items, live animals, or anything illegal</li>
+      <li>Housing sublets, services, and anything that isn't a physical item or event ticket</li>
+    </ul>
+
+    <h3>Listing honestly</h3>
+    <ul>
+      <li>Use your own photos and describe the condition, including any wear or defects</li>
+      <li>Mark items sold once they're gone, and don't post duplicate listings</li>
+      <li>Tickets must be resold at or below face value</li>
+    </ul>
+
+    <h3>Staying safe</h3>
+    <ul>
+      <li>Meet in busy campus spots like Case Center or Scribner Library, during the day if you can</li>
+      <li>Look over the item before you pay. Cash or a payment app with someone you've met is safest</li>
+      <li>Be wary of anyone who wants to pay or be paid in advance, overpays, or asks to move off campus</li>
+      <li>Never share your sign-in link or code with anyone</li>
+    </ul>
+
+    <h3>How moderation works</h3>
+    <p>Use <strong>Report this listing</strong> on any post that breaks these rules. Moderators review reports and can remove listings. Repeated or serious violations can lead to losing access.</p>
+
+    <h3>The fine print</h3>
+    <p style="color:var(--muted)"><span data-b="market">T-Bred Market</span> is a student-run project. It isn't affiliated with or endorsed by <span data-b="schoolFull">Skidmore College</span>, and it isn't a party to any sale. Buyers and sellers are responsible for their own transactions and must follow the college's student handbook.</p>
+  </div>
+</dialog>
+
+<!-- Feedback -->
+<dialog id="feedbackDlg" class="smalldlg">
+  <button class="dlg-close" data-close aria-label="Close">×</button>
+  <form class="sellform" id="feedbackForm" novalidate>
+    <h2 class="serif">Send feedback</h2>
+    <p class="hint">Tell us what's working, what's confusing, or what you'd add.</p>
+    <div class="field">
+      <label>What's it about?</label>
+      <div class="chipset">
+        <label><input type="radio" name="fbkind" value="Something's broken"> Something's broken</label>
+        <label><input type="radio" name="fbkind" value="Confusing"> Something's confusing</label>
+        <label><input type="radio" name="fbkind" value="Idea" checked> An idea</label>
+        <label><input type="radio" name="fbkind" value="Other"> Other</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>How's <span data-b="market">T-Bred Market</span> working for you? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <div class="stars" id="fbStars">
+        <button type="button" data-r="1" aria-label="1 out of 5">1</button><button type="button" data-r="2" aria-label="2 out of 5">2</button><button type="button" data-r="3" aria-label="3 out of 5">3</button><button type="button" data-r="4" aria-label="4 out of 5">4</button><button type="button" data-r="5" aria-label="5 out of 5">5</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="fb-msg">Your feedback</label>
+      <textarea id="fb-msg" maxlength="2000" placeholder="e.g., I couldn't find where to mark my item as sold…"></textarea>
+    </div>
+    <div id="fbMsg" class="msg err" hidden></div>
+    <div class="formfoot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" id="fbSend">Send feedback</button></div>
+    <p class="note" id="fbNote" style="font-size:12px;color:var(--muted);margin:12px 0 0" hidden>This opens an email to <strong id="fbAddr"></strong> in Gmail with your feedback filled in. Just press Send.</p>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIG — paste your Supabase project values here.
+   Leave both blank to run in demo mode (in-memory, nothing saved).
+   ============================================================ */
+const CONFIG = {
+  SUPABASE_URL: "https://gbvvubvybdqkocsvupsr.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_gPKJau9Q79x6AhyHsHRhfA_KCesHWwx",
+  ALLOWED_DOMAIN: "skidmore.edu",
+  EXTRA_MEMBERS: ["rodriguz@union.edu"],   // non-Skidmore addresses allowed in (moderators); must also be in the admins table
+  FEEDBACK_EMAIL: "thegarnetmarket@gmail.com",
+  FEEDBACK_DIRECT: false,    // true = send feedback from the form (needs the send-feedback Edge Function); false = open a Gmail draft
+  PHOTO_BUCKET: "listing-photos",
+  EMAIL_LINK_SIGNIN: true,   // email sign-in links (needs working email sending in Supabase)
+  GOOGLE_SIGNIN: false,
+  SHOW_HALLS: false          // true = ask sellers for their residence hall and show a hall filter (run update-halls.sql first)       // true = show "Continue with Google" (needs Google provider set up in Supabase)
+};
+
+/* ============================================================
+   BRAND — change these to launch on another campus.
+   ============================================================ */
+const BRAND = {
+  NETWORK: "Student Markets",     // parent brand shown under the logo; leave blank to hide
+  MARKET: "T-Bred Market",        // this campus's market name
+  MARK: "T",                      // letter in the logo square
+  SCHOOL: "Skidmore",                // short school name
+  SCHOOL_FULL: "Skidmore College",   // used in the disclaimer
+  ACCENT: "#006a52",              // Skidmore Green
+  ACCENT_HOVER: "#00563f"
+};
+
+// Residence halls for the optional hall field (off by default). Add Skidmore halls here if SHOW_HALLS is turned on.
+const HALLS = [];
+const ALL_HALLS = HALLS.flatMap(([, hs]) => hs);
+const CATS = ["Furniture","Textbooks","Electronics","Dorm essentials","Clothing","Tickets","Bikes & transport","Other"];
+const CAT_STYLE = {
+  "Furniture":["#efe5da","▤"], "Textbooks":["#e5ebe3","❡"], "Electronics":["#e3e8ef","⌁"],
+  "Dorm essentials":["#f1e6e6","☕"], "Clothing":["#ece6f0","❖"], "Tickets":["#f2ecdc","✦"],
+  "Bikes & transport":["#e2ecec","⟳"], "Other":["#ece9e6","◇"]
+};
+const DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY;
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isUnion = e => new RegExp("^[^@\\s]+@" + CONFIG.ALLOWED_DOMAIN.replace(/\./g,"\\.") + "$", "i").test(String(e).trim())
+  || (CONFIG.EXTRA_MEMBERS || []).includes(String(e).trim().toLowerCase());   // campus members (+ listed moderators)
+const fmtPrice = p => Number(p) === 0 ? "Free" : "$" + Number(p).toLocaleString(undefined,{maximumFractionDigits:2});
+function ago(ts){
+  const s = (Date.now() - new Date(ts).getTime())/1000;
+  if (s < 60) return "just now";
+  const m = s/60, h = m/60, d = h/24;
+  if (m < 60) return Math.floor(m) + "m ago";
+  if (h < 24) return Math.floor(h) + "h ago";
+  if (d < 7) return Math.floor(d) + "d ago";
+  return new Date(ts).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+}
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2400); }
+// Small grid image for photos stored in Supabase (falls back to the full photo if no thumbnail exists).
+function thumbImg(url){
+  const t = /\/storage\/v1\/object\/public\/.+\.jpg$/.test(url) ? url.replace(/\.jpg$/, "_t.jpg") : url;
+  return t === url
+    ? `<img src="${esc(url)}" alt="" loading="lazy" decoding="async">`
+    : `<img src="${esc(t)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${esc(url)}'">`;
+}
+function placeholder(cat){ const [bg,g] = CAT_STYLE[cat] || CAT_STYLE.Other; return `<div class="placeholder serif" style="background:${bg}">${g}</div>`; }
+async function resize(file, max=1400){
+  const img = await createImageBitmap(file);
+  const s = Math.min(1, max/Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return new Promise(r => c.toBlob(r, "image/jpeg", 0.82));
+}
+
+/* ---------- backends ---------- */
+function demoApi(){
+  const now = Date.now(), H = 3600e3;
+  let rows = [
+    {title:"Mini-fridge, 3.1 cu ft — works great", price:45, category:"Dorm essentials", condition:"Good", location:"Case Center", description:"Used for two years, cleaned and defrosted. Freezer box on top. Can help carry it.", seller_name:"Maya R.", seller_email:"mross@skidmore.edu", h:2},
+    {title:"Principles of Economics (Mankiw, 9th ed.)", price:30, category:"Textbooks", condition:"Like new", location:"Scribner Library", description:"Barely highlighted. Used for intro econ last semester.", seller_name:"Dev P.", seller_email:"dpatel@skidmore.edu", h:5},
+    {title:"IKEA desk lamp + extra bulb", price:8, category:"Dorm essentials", condition:"Good", location:"Case Center", description:"Adjustable arm, warm white bulb included.", seller_name:"Sam K.", seller_email:"skim@skidmore.edu", h:9},
+    {title:"Twin XL sheet set, navy", price:0, category:"Dorm essentials", condition:"Like new", location:"On campus", description:"Washed, free to a good home. Grab it this week.", seller_name:"Ana L.", seller_email:"alopez@skidmore.edu", h:20},
+    {title:"Futon — folds flat, great for doubles", price:60, category:"Furniture", condition:"Fair", location:"On campus", description:"Some wear on the cover, frame is solid. You'll need a friend to move it.", seller_name:"Chris T.", seller_email:"cthomas@skidmore.edu", h:30},
+    {title:"TI-84 Plus graphing calculator", price:55, category:"Electronics", condition:"Good", location:"Case Center", description:"Fresh batteries, case included.", seller_name:"Jordan B.", seller_email:"jbrown@skidmore.edu", h:44},
+    {title:"Tickets — Saturday home game (2)", price:20, category:"Tickets", condition:"New", location:"Case Center", description:"Can't make it. $20 for the pair.", seller_name:"Riley M.", seller_email:"rmurphy@skidmore.edu", h:60},
+    {title:"Trek hybrid bike + lock", price:140, category:"Bikes & transport", condition:"Good", location:"On campus", description:"Medium frame, tuned up in September. U-lock and key included.", seller_name:"Theo W.", seller_email:"twong@skidmore.edu", h:80},
+    {title:"North Face fleece, women's M", price:25, category:"Clothing", condition:"Like new", location:"On campus", description:"Gray, worn a handful of times.", seller_name:"Priya S.", seller_email:"pshah@skidmore.edu", h:100}
+  ].map((r,i)=>({ id:"demo"+i, seller_id:"u-"+r.seller_email, photos:[], status:"active", created_at:new Date(now - r.h*H).toISOString(), ...r }));
+  let user = null, cb = ()=>{};
+  let reports = [{ id:"r1", listing_id:"demo6", reason:"Prohibited item", details:"Pretty sure these are being resold above face value.", reporter_email:"student@skidmore.edu", status:"open", created_at:new Date(now - 3*H).toISOString() }];
+  return {
+    async isAdmin(){ return true; },
+    async sendFeedback(){ await new Promise(r => setTimeout(r, 300)); },
+    async report(listing_id, reason, details){
+      if (reports.some(r => r.listing_id === listing_id && r.reporter_email === user.email)) throw { code:"23505" };
+      reports.push({ id:"r"+Date.now(), listing_id, reason, details, reporter_email:user.email, status:"open", created_at:new Date().toISOString() });
+    },
+    async listReports(){ return reports.filter(r => r.status === "open").map(r => ({ ...r, listing: rows.find(x => x.id === r.listing_id) })).filter(r => r.listing); },
+    async resolveReports(listing_id){ reports.forEach(r => { if (r.listing_id === listing_id) r.status = "resolved"; }); },
+    async session(){ return user; },
+    onAuth(f){ cb = f; },
+    async signIn(email){ user = { id:"u-"+email.toLowerCase(), email:email.toLowerCase() }; cb(user); return { instant:true }; },
+    async verifyCode(email){ return this.signIn(email); },
+    async verifyLink(){},
+    async signInGoogle(){ return this.signIn("student@" + CONFIG.ALLOWED_DOMAIN); },
+    async signOut(){ user = null; cb(null); },
+    async list(){ return rows.slice().sort((a,b)=>b.created_at.localeCompare(a.created_at)); },
+    async create(item, blobs){
+      const row = { ...item, id:"demo"+Date.now(), seller_id:user.id, seller_email:user.email, status:"active", created_at:new Date().toISOString(), photos: blobs.map(b=>URL.createObjectURL(b)) };
+      rows.push(row); return row;
+    },
+    async update(id, patch){ const r = rows.find(x=>x.id===id); Object.assign(r, patch); return r; },
+    async remove(id){ rows = rows.filter(x=>x.id!==id); }
+  };
+}
+
+function supaApi(){
+  const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+  const bucket = () => sb.storage.from(CONFIG.PHOTO_BUCKET);
+  return {
+    async session(){ const { data } = await sb.auth.getSession(); return data.session?.user || null; },
+    onAuth(f){ sb.auth.onAuthStateChange((_e, s) => f(s?.user || null)); },
+    async signInGoogle(){
+      const { error } = await sb.auth.signInWithOAuth({ provider:"google", options:{
+        redirectTo: location.origin + location.pathname,
+        queryParams: { hd: CONFIG.ALLOWED_DOMAIN, prompt: "select_account" }
+      }});
+      if (error) throw error;
+    },
+    async verifyCode(email, token){
+      const { error } = await sb.auth.verifyOtp({ email, token, type:"email" });
+      if (error) throw error;
+    },
+    async verifyLink(token_hash, type){
+      const { error } = await sb.auth.verifyOtp({ token_hash, type: type || "email" });
+      if (error) throw error;
+    },
+    async signIn(email){
+      const { error } = await sb.auth.signInWithOtp({ email, options:{ emailRedirectTo: location.origin + location.pathname } });
+      if (error) throw error;
+      return { sent:true };
+    },
+    async signOut(){ await sb.auth.signOut(); },
+    async isAdmin(){ const { data, error } = await sb.rpc("is_admin"); return !error && data === true; },
+    async sendFeedback(payload){
+      const { data, error } = await sb.functions.invoke("send-feedback", { body: payload });
+      if (error || !data?.ok) throw new Error(data?.error || "Couldn't send feedback right now.");
+    },
+    async report(listing_id, reason, details){
+      const { error } = await sb.from("reports").insert({ listing_id, reason, details: details || null });
+      if (error) throw error;
+    },
+    async listReports(){
+      const { data, error } = await sb.from("reports").select("*, listings(*)").eq("status","open").order("created_at",{ascending:false});
+      if (error) throw error;
+      return data.map(r => ({ ...r, listing: r.listings })).filter(r => r.listing);
+    },
+    async resolveReports(listing_id){
+      const { error } = await sb.from("reports").update({ status:"resolved" }).eq("listing_id", listing_id).eq("status","open");
+      if (error) throw error;
+    },
+    async list(){
+      const { data, error } = await sb.from("listings").select("*").order("created_at",{ascending:false}).limit(500);
+      if (error) throw error; return data;
+    },
+    async create(item, blobs){
+      const { data:{ user } } = await sb.auth.getUser();
+      const photos = [];
+      for (const b of blobs){
+        const base = `${user.id}/${crypto.randomUUID()}`;
+        const thumb = await resize(b, 480);
+        const opts = { contentType:"image/jpeg", cacheControl:"31536000" };   // file names never change, so browsers can cache for a year
+        const { error } = await bucket().upload(`${base}.jpg`, b, opts);
+        if (error) throw error;
+        await bucket().upload(`${base}_t.jpg`, thumb, opts);                     // small version for the grid; full photo is the fallback
+        photos.push(bucket().getPublicUrl(`${base}.jpg`).data.publicUrl);
+      }
+      const { data, error } = await sb.from("listings").insert({ ...item, photos }).select().single();
+      if (error) throw error; return data;
+    },
+    async update(id, patch){
+      const { data, error } = await sb.from("listings").update(patch).eq("id", id).select().single();
+      if (error) throw error; return data;
+    },
+    async remove(id){
+      const row = state.listings.find(l=>l.id===id);
+      const { error } = await sb.from("listings").delete().eq("id", id);
+      if (error) throw error;
+      const paths = (row?.photos||[]).map(u => u.split(`/${CONFIG.PHOTO_BUCKET}/`)[1]).filter(Boolean)
+        .flatMap(p => [p, p.replace(/\.jpg$/, "_t.jpg")]);
+      if (paths.length) await bucket().remove(paths);
+    }
+  };
+}
+
+/* ---------- state & rendering ---------- */
+const state = { user:null, admin:false, listings:[], reports:[], view:"browse", cat:"All", q:"", sort:"new", lastName:"", hall:"All", lastHall:"" };
+let api;
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  let xs = state.listings.filter(l =>
+    state.view === "mine" ? l.seller_id === state.user.id : l.status === "active");
+  if (state.cat !== "All") xs = xs.filter(l => l.category === state.cat);
+  if (state.hall !== "All") xs = xs.filter(l => l.hall === state.hall);
+  if (q) xs = xs.filter(l => [l.title,l.description,l.location,l.category].join(" ").toLowerCase().includes(q));
+  if (state.sort === "low")  xs.sort((a,b)=>a.price-b.price);
+  if (state.sort === "high") xs.sort((a,b)=>b.price-a.price);
+  return xs;
+}
+
+function render(){
+  const signed = !!state.user;
+  $("#auth").hidden = signed; $("#app").hidden = !signed;
+  $("#nav").hidden = !signed; $("#userArea").hidden = !signed;
+  if (!signed) return;
+  $("#who").textContent = state.user.email;
+  if (state.view === "reports" && !state.admin) state.view = "browse";
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
+  $("#reportsTab").hidden = !state.admin;
+  const flagged = new Set(state.reports.map(r => r.listing_id)).size;
+  $("#repCount").textContent = flagged || "";
+  const rep = state.view === "reports";
+  document.querySelector(".toolbar").hidden = rep; $("#chips").hidden = rep;
+  $("#grid").hidden = rep; $("#reportsList").hidden = !rep;
+  if (rep){
+    $("#viewTitle").textContent = "Reports";
+    $("#count").textContent = flagged ? `${flagged} listing${flagged>1?"s":""} flagged` : "";
+    $("#empty").hidden = true;
+    renderReports();
+    return;
+  }
+  $("#chips").innerHTML = ["All",...CATS].map(c => `<button class="chip ${c===state.cat?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#viewTitle").textContent = state.view === "mine" ? "Your listings" : (state.cat === "All" ? "Fresh on campus" : state.cat);
+
+  const xs = filtered();
+  $("#count").textContent = xs.length ? `${xs.length} item${xs.length>1?"s":""}` : "";
+  $("#grid").innerHTML = xs.map(l => `
+    <article class="card" data-id="${esc(l.id)}">
+      <div class="ph">${l.photos?.[0] ? thumbImg(l.photos[0]) : placeholder(l.category)}${l.status==="sold"?'<span class="badge">Sold</span>':l.status==="removed"?'<span class="badge" style="background:#8a1c1c">Removed</span>':""}</div>
+      <div class="meta"><span class="price">${fmtPrice(l.price)}</span><span class="ago">${ago(l.created_at)}</span></div>
+      <h3>${esc(l.title)}</h3>
+      <p class="sub">${esc((CONFIG.SHOW_HALLS && l.hall) || l.location || "On campus")}${l.condition ? " · " + esc(l.condition) : ""}</p>
+    </article>`).join("");
+  const empty = $("#empty");
+  empty.hidden = xs.length > 0;
+  empty.innerHTML = state.view === "mine"
+    ? `<h3 class="serif">Nothing listed yet</h3><p>Clearing out your room? Your first listing takes about a minute.</p><button class="btn" onclick="openSell()">List an item</button>`
+    : `<h3 class="serif">No matches</h3><p>Try another search or category — or be the first to list one.</p>`;
+}
+
+async function refresh(){
+  try { state.listings = await api.list(); } catch(e){ toast("Couldn't load listings: " + e.message); }
+  if (state.admin){ try { state.reports = await api.listReports(); } catch(e){ toast("Couldn't load reports: " + e.message); } }
+  render();
+}
+
+/* ---------- detail ---------- */
+function openDetail(id){
+  const l = state.listings.find(x => x.id === id); if (!l) return;
+  const mine = l.seller_id === state.user.id;
+  const photos = l.photos || [];
+  const subject = encodeURIComponent(`${BRAND.MARKET}: ${l.title}`);
+  const body = encodeURIComponent(`Hi ${l.seller_name.split(" ")[0]},\n\nIs your "${l.title}" (${fmtPrice(l.price)}) still available?\n\n`);
+  $("#detailBody").innerHTML = `
+    <div class="detail">
+      <div class="gallery">
+        <div class="main" id="mainPh">${photos[0] ? `<img src="${esc(photos[0])}" alt="">` : placeholder(l.category)}</div>
+        ${photos.length > 1 ? `<div class="thumbs">${photos.map((p,i)=>`<img src="${esc(p)}" data-i="${i}" class="${i?"":"on"}" alt="">`).join("")}</div>` : ""}
+      </div>
+      <div class="info">
+        ${l.status==="removed" ? '<div class="msg err" style="margin:0 0 14px">A moderator removed this listing for breaking the community rules. Only you and the moderators can see it.</div>' : ""}
+        <h2 class="serif">${esc(l.title)}</h2>
+        <p class="big">${fmtPrice(l.price)}${l.status==="sold" ? ' <span class="tag">Sold</span>' : ""}</p>
+        <div class="tags">
+          <span class="tag">${esc(l.category)}</span>
+          ${l.condition ? `<span class="tag">${esc(l.condition)}</span>` : ""}
+          ${CONFIG.SHOW_HALLS && l.hall ? `<span class="tag">🏠 ${esc(l.hall)}</span>` : ""}
+          ${l.location || !(CONFIG.SHOW_HALLS && l.hall) ? `<span class="tag">📍 ${esc(l.location || "On campus")}</span>` : ""}
+          <span class="tag">Listed ${ago(l.created_at)}</span>
+        </div>
+        ${l.description ? `<p class="desc">${esc(l.description)}</p>` : ""}
+        <div class="seller">
+          <div class="avatar">${esc((l.seller_name||"?")[0].toUpperCase())}</div>
+          <div><strong>${esc(l.seller_name)}</strong><small>${esc(l.seller_email)} · verified ${esc(BRAND.SCHOOL)}</small></div>
+        </div>
+        <div class="actions">
+          ${mine && l.status === "removed" ? `<button class="btn ghost" data-act="delete">Delete</button>` : mine ? `
+            <button class="btn" data-act="toggle">${l.status==="sold" ? "Mark as available" : "Mark as sold"}</button>
+            <button class="btn ghost" data-act="delete">Delete</button>`
+          : `<a class="btn" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://mail.google.com/mail/?authuser=${encodeURIComponent(state.user.email)}&view=cm&fs=1&to=${encodeURIComponent(l.seller_email)}&su=${subject}&body=${body}">Message seller</a>`}
+        </div>
+        ${mine ? "" : `
+        <div class="contact">
+          <div class="addr"><code>${esc(l.seller_email)}</code><button class="btn ghost" data-act="copy">Copy</button></div>
+          <p class="note" style="margin:0">Message seller opens a ready-to-send email in Gmail. You can also copy the address.</p>
+        </div>`}
+        <p class="safety">Meet in a public campus spot like Case Center or the library, and check the item before you pay. <a href="#" data-open-rules>Rules &amp; safety</a></p>
+        ${mine ? "" : `<button class="linkbtn" data-act="report">⚑ Report this listing</button>`}
+        ${state.admin && !mine ? `<div class="modbar"><span><strong>Moderator tools</strong></span>${l.status === "removed"
+            ? `<button class="btn ghost" data-act="restore">Restore listing</button>`
+            : `<button class="btn ghost" data-act="remove">Remove listing</button>`}</div>` : ""}
+      </div>
+    </div>`;
+  const dlg = $("#detailDlg");
+  dlg.dataset.id = id;
+  dlg.querySelectorAll(".thumbs img").forEach(t => t.onclick = () => {
+    $("#mainPh").innerHTML = `<img src="${esc(photos[t.dataset.i])}" alt="">`;
+    dlg.querySelectorAll(".thumbs img").forEach(x => x.classList.toggle("on", x === t));
+  });
+  dlg.querySelector('[data-act="copy"]')?.addEventListener("click", async ev => {
+    const b = ev.currentTarget;
+    try { await navigator.clipboard.writeText(l.seller_email); }
+    catch {
+      const range = document.createRange(); range.selectNodeContents(dlg.querySelector(".contact code"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      try { document.execCommand("copy"); } catch {}
+    }
+    b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600);
+  });
+  dlg.querySelector('[data-act="report"]')?.addEventListener("click", () => openReport(id));
+  dlg.querySelector('[data-act="remove"]')?.addEventListener("click", () => moderate(id, "removed"));
+  dlg.querySelector('[data-act="restore"]')?.addEventListener("click", () => moderate(id, "active"));
+  dlg.querySelector('[data-act="toggle"]')?.addEventListener("click", async () => {
+    try { await api.update(id, { status: l.status === "sold" ? "active" : "sold" }); await refresh(); openDetail(id); toast(l.status === "sold" ? "Marked as sold" : "Back on the market"); }
+    catch(e){ toast(e.message); }
+  });
+  dlg.querySelector('[data-act="delete"]')?.addEventListener("click", async ev => {
+    const b = ev.currentTarget;
+    if (!b.dataset.armed){ b.dataset.armed = "1"; b.textContent = "Tap again to delete"; return; }
+    try { await api.remove(id); dlg.close(); await refresh(); toast("Listing deleted"); } catch(e){ toast(e.message); }
+  });
+  if (!dlg.open) dlg.showModal();
+}
+
+/* ---------- moderation ---------- */
+async function moderate(id, status){
+  try {
+    await api.update(id, { status });
+    if (status === "removed") await api.resolveReports(id);
+    $("#detailDlg").close();
+    await refresh();
+    toast(status === "removed" ? "Listing removed" : "Listing restored");
+  } catch(e){ toast(e.message || "Couldn't update that listing"); }
+}
+
+function openReport(id){
+  const dlg = $("#reportDlg");
+  $("#reportForm").reset(); $("#reportMsg").hidden = true;
+  dlg.dataset.id = id;
+  dlg.showModal();
+}
+
+function renderReports(){
+  const groups = {};
+  for (const r of state.reports) (groups[r.listing_id] ||= { listing:r.listing, items:[] }).items.push(r);
+  const gs = Object.values(groups);
+  $("#reportsList").innerHTML = gs.length ? gs.map(g => { const l = g.listing; return `
+    <div class="rep" data-id="${esc(l.id)}">
+      <div class="ph">${l.photos?.[0] ? thumbImg(l.photos[0]) : placeholder(l.category)}</div>
+      <div>
+        <strong>${esc(l.title)}</strong> <span class="tag">${esc(l.status)}</span>
+        <div class="sub">${esc(l.seller_name)} · ${esc(l.seller_email)} · ${fmtPrice(l.price)}</div>
+        <ul>${g.items.map(r => `<li><b>${esc(r.reason)}</b>${r.details ? " · " + esc(r.details) : ""} <span class="ago">by ${esc(r.reporter_email)}, ${ago(r.created_at)}</span></li>`).join("")}</ul>
+      </div>
+      <div class="rep-act">
+        <button class="btn ghost" data-r="view">View</button>
+        ${l.status !== "removed" ? `<button class="btn" data-r="remove">Remove listing</button>` : ""}
+        <button class="btn quiet" data-r="dismiss">Dismiss</button>
+      </div>
+    </div>`; }).join("")
+    : `<div class="empty"><h3 class="serif">All clear</h3><p>No open reports right now.</p></div>`;
+}
+
+/* ---------- sell ---------- */
+let pending = []; // {blob,url}
+function openSell(){
+  $("#sellForm").reset();
+  pending.forEach(p => URL.revokeObjectURL(p.url)); pending = [];
+  $("#previews").innerHTML = ""; $("#sellMsg").hidden = true;
+  $("#f-price").disabled = false;
+  $("#f-name").value = state.lastName || "";
+  $("#f-hall").value = state.lastHall || "";
+  $("#sellDlg").showModal();
+}
+window.openSell = openSell;
+
+function drawPreviews(){
+  $("#previews").innerHTML = pending.map((p,i)=>`<div><img src="${p.url}" alt=""><button type="button" data-rm="${i}" aria-label="Remove">×</button></div>`).join("");
+  $("#drop").textContent = pending.length >= 4 ? "Maximum 4 photos" : "Click to add photos";
+}
+
+/* ---------- wire up ---------- */
+function wire(){
+  $("#f-cat").innerHTML = CATS.map(c=>`<option>${esc(c)}</option>`).join("");
+  const groups = HALLS.map(([g, hs]) => `<optgroup label="${esc(g)}">${hs.map(h => `<option>${esc(h)}</option>`).join("")}</optgroup>`).join("");
+  $("#f-hall").innerHTML = `<option value="">Choose…</option>` + groups;
+  $("#hallFilter").innerHTML = `<option value="All">All halls</option>` + groups;
+  $("#hallFilter").onchange = e => { state.hall = e.target.value; render(); };
+  if (!CONFIG.SHOW_HALLS){
+    $("#hallFilter").hidden = true;
+    $("#f-hall").closest(".field").hidden = true;
+    $("#f-loc").closest(".field").querySelector("label").innerHTML = "Pickup spot";
+  }
+  $("#home").onclick = () => { state.view="browse"; state.cat="All"; render(); window.scrollTo({top:0,behavior:"smooth"}); };
+  document.querySelectorAll("nav button").forEach(b => b.onclick = () => { state.view = b.dataset.view; render(); });
+  $("#chips").onclick = e => { const c = e.target.closest("[data-cat]"); if (c){ state.cat = c.dataset.cat; render(); } };
+  $("#q").oninput = e => { state.q = e.target.value; render(); };
+  $("#sort").onchange = e => { state.sort = e.target.value; render(); };
+  $("#grid").onclick = e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); };
+  $("#sellBtn").onclick = openSell;
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-open-rules]");
+    if (a){ e.preventDefault(); $("#rulesDlg").showModal(); }
+  });
+  // ---- feedback ----
+  let fbRating = 0;
+  $("#fbAddr").textContent = CONFIG.FEEDBACK_EMAIL;
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-open-feedback]");
+    if (!a) return;
+    e.preventDefault();
+    $("#feedbackForm").reset(); fbRating = 0; $("#fbMsg").hidden = true;
+    document.querySelectorAll("#fbStars button").forEach(b => b.classList.remove("on"));
+    const viaGmail = !CONFIG.FEEDBACK_DIRECT || !state.user;
+    $("#fbNote").hidden = !viaGmail;
+    $("#fbSend").textContent = viaGmail ? "Open in Gmail" : "Send feedback";
+    $("#feedbackDlg").showModal();
+  });
+  $("#fbStars").onclick = e => {
+    const b = e.target.closest("[data-r]"); if (!b) return;
+    fbRating = +b.dataset.r;
+    document.querySelectorAll("#fbStars button").forEach(x => x.classList.toggle("on", +x.dataset.r <= fbRating));
+  };
+  function feedbackGmailUrl(kind, msg, device){
+    const body = `${msg}\n\n---\nType: ${kind}\nRating: ${fbRating ? fbRating + "/5" : "not given"}\nDevice: ${device}\nSigned in as: ${state.user?.email || "not signed in"}`;
+    const params = new URLSearchParams({ view:"cm", fs:"1", to:CONFIG.FEEDBACK_EMAIL, su:`${BRAND.MARKET} feedback: ${kind}`, body });
+    if (state.user?.email) params.set("authuser", state.user.email);
+    return `https://mail.google.com/mail/?${params}`;
+  }
+  $("#feedbackForm").onsubmit = async e => {
+    e.preventDefault();
+    const msg = $("#fb-msg").value.trim(), box = $("#fbMsg"), btn = $("#fbSend");
+    if (!msg){ box.hidden = false; box.textContent = "Write a sentence or two first."; return; }
+    const kind = document.querySelector('#feedbackForm input[name="fbkind"]:checked')?.value || "Other";
+    const device = `${/Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Phone" : "Computer"}, screen ${window.innerWidth}px wide`;
+    if (!CONFIG.FEEDBACK_DIRECT || !state.user){   // open a ready-to-send Gmail draft
+      window.open(feedbackGmailUrl(kind, msg, device), "_blank", "noopener");
+      $("#feedbackDlg").close(); toast("Thanks! Press Send in Gmail to deliver it.");
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Sending…"; box.hidden = true;
+    try {
+      await api.sendFeedback({ kind, rating: fbRating || null, message: msg, device });
+      $("#feedbackDlg").close(); toast("Thanks! Your feedback was sent.");
+    } catch(err){
+      box.hidden = false;
+      box.innerHTML = `${esc(err.message || "Couldn't send feedback right now.")} <a href="${esc(feedbackGmailUrl(kind, msg, device))}" target="_blank" rel="noopener">Send it by email instead</a>.`;
+    }
+    btn.disabled = false; btn.textContent = "Send feedback";
+  };
+
+  $("#reportsList").onclick = async e => {
+    const b = e.target.closest("[data-r]"); if (!b) return;
+    const id = b.closest(".rep").dataset.id;
+    if (b.dataset.r === "view") return openDetail(id);
+    if (b.dataset.r === "remove") return moderate(id, "removed");
+    try { await api.resolveReports(id); await refresh(); toast("Report dismissed"); } catch(err){ toast(err.message); }
+  };
+  $("#reportForm").onsubmit = async e => {
+    e.preventDefault();
+    const reason = document.querySelector('#reportForm input[name="reason"]:checked')?.value;
+    const msg = $("#reportMsg"), btn = $("#reportBtn");
+    if (!reason){ msg.hidden = false; msg.textContent = "Pick a reason."; return; }
+    btn.disabled = true;
+    try {
+      await api.report($("#reportDlg").dataset.id, reason, $("#r-details").value.trim());
+      $("#reportDlg").close(); toast("Thanks. A moderator will take a look.");
+      if (state.admin) await refresh();
+    } catch(err){
+      if (err?.code === "23505"){ $("#reportDlg").close(); toast("You've already reported this listing."); }
+      else { msg.hidden = false; msg.textContent = err.message || "Couldn't send the report."; }
+    }
+    btn.disabled = false;
+  };
+  $("#signOut").onclick = () => api.signOut();
+  document.querySelectorAll("dialog").forEach(d => {
+    d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+  });
+
+  $("#emailAlt").hidden = !CONFIG.EMAIL_LINK_SIGNIN && !DEMO;
+  if (!CONFIG.GOOGLE_SIGNIN && !DEMO){
+    // Email-only mode: hide the Google button and show the email form directly.
+    $("#googleBtn").hidden = true;
+    $("#emailAlt").open = true;
+    $("#emailAlt summary").hidden = true;
+    document.querySelector(".panel .hint").innerHTML = `Use your ${esc(BRAND.SCHOOL)} email. We'll send you a one-time sign-in link, so there's no password to remember.`;
+  }
+  $("#googleBtn").onclick = async () => {
+    const msg = $("#authMsg");
+    try { await api.signInGoogle(); }
+    catch(err){ msg.hidden = false; msg.className = "msg err"; msg.textContent = err.message || "Couldn't start Google sign-in."; }
+  };
+  $("#authForm").onsubmit = async e => {
+    e.preventDefault();
+    const email = $("#email").value.trim().toLowerCase(), msg = $("#authMsg"), btn = $("#authBtn");
+    msg.hidden = false; msg.className = "msg";
+    if (!isUnion(email)){ msg.classList.add("err"); msg.textContent = `${BRAND.MARKET} is only open to @${CONFIG.ALLOWED_DOMAIN} addresses.`; return; }
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const r = await api.signIn(email);
+      if (r.sent){
+        msg.innerHTML = `We emailed <strong>${esc(email)}</strong> a sign-in button and a code. It should arrive within a minute.<br><span style="font-size:13px;color:var(--muted)">Don't see it? Check your <strong>spam or junk folder</strong> and mark it "Not spam."</span>`;
+        $("#codeForm").hidden = false; $("#codeForm").dataset.email = email; $("#code").focus();
+      }
+      else msg.hidden = true;
+    } catch(err){ msg.classList.add("err"); msg.textContent = err.message || "Something went wrong. Try again."; }
+    btn.disabled = false; btn.textContent = "Send sign-in link";
+  };
+
+  $("#codeForm").onsubmit = async e => {
+    e.preventDefault();
+    const token = $("#code").value.replace(/\D/g, ""), msg = $("#authMsg"), btn = $("#codeBtn");
+    if (token.length < 6){ msg.hidden = false; msg.className = "msg err"; msg.textContent = "Enter the code from the email."; return; }
+    btn.disabled = true; btn.textContent = "Checking…";
+    try { await api.verifyCode($("#codeForm").dataset.email, token); $("#codeForm").hidden = true; msg.hidden = true; }
+    catch(err){ msg.hidden = false; msg.className = "msg err"; msg.textContent = /expired|invalid/i.test(err.message||"") ? "That code didn't work or has expired. Request a new one." : (err.message || "Couldn't verify the code."); }
+    btn.disabled = false; btn.textContent = "Sign in with code";
+  };
+
+  $("#drop").onclick = () => { if (pending.length < 4) $("#files").click(); };
+  $("#files").onchange = async e => {
+    for (const f of [...e.target.files].slice(0, 4 - pending.length)){
+      if (!f.type.startsWith("image/")) continue;
+      try { const blob = await resize(f); pending.push({ blob, url: URL.createObjectURL(blob) }); } catch { toast("Couldn't read one of those images"); }
+    }
+    e.target.value = ""; drawPreviews();
+  };
+  $("#previews").onclick = e => { const b = e.target.closest("[data-rm]"); if (!b) return; const [p] = pending.splice(+b.dataset.rm, 1); URL.revokeObjectURL(p.url); drawPreviews(); };
+  $("#f-free").onchange = e => { $("#f-price").disabled = e.target.checked; if (e.target.checked) $("#f-price").value = ""; };
+
+  $("#sellForm").onsubmit = async e => {
+    e.preventDefault();
+    const msg = $("#sellMsg"), btn = $("#publishBtn");
+    const free = $("#f-free").checked;
+    const item = {
+      title: $("#f-title").value.trim(),
+      price: free ? 0 : Number($("#f-price").value),
+      category: $("#f-cat").value,
+      condition: $("#f-cond").value,
+      location: $("#f-loc").value.trim(),
+      ...(CONFIG.SHOW_HALLS ? { hall: $("#f-hall").value } : {}),
+      description: $("#f-desc").value.trim(),
+      seller_name: $("#f-name").value.trim()
+    };
+    const err = item.title.length < 3 ? "Give your item a title (at least 3 characters)."
+      : (!free && (!$("#f-price").value || item.price < 0 || item.price > 10000)) ? "Enter a price, or check Free."
+      : CONFIG.SHOW_HALLS && !item.hall ? "Choose where you live (it helps buyers find nearby items)."
+      : !item.seller_name ? "Add the name buyers will see."
+      : !$("#f-agree").checked ? "Please confirm the item follows the community rules." : "";
+    if (err){ msg.hidden = false; msg.textContent = err; return; }
+    msg.hidden = true; btn.disabled = true; btn.textContent = "Publishing…";
+    try {
+      await api.create(item, pending.map(p => p.blob));
+      state.lastName = item.seller_name; state.lastHall = item.hall;
+      $("#sellDlg").close(); state.view = "browse"; state.cat = "All";
+      await refresh(); toast("Your listing is live");
+    } catch(ex){ msg.hidden = false; msg.textContent = ex.message || "Couldn't publish. Try again."; }
+    btn.disabled = false; btn.textContent = "Publish listing";
+  };
+}
+
+function loadScript(src){ return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+
+function applyBrand(){
+  const map = { network:BRAND.NETWORK, market:BRAND.MARKET, mark:BRAND.MARK, school:BRAND.SCHOOL, schoolFull:BRAND.SCHOOL_FULL, domain:CONFIG.ALLOWED_DOMAIN };
+  document.querySelectorAll("[data-b]").forEach(el => el.textContent = map[el.dataset.b]);
+  document.title = BRAND.NETWORK ? `${BRAND.MARKET} · ${BRAND.NETWORK}` : BRAND.MARKET;
+  if (!BRAND.NETWORK) document.querySelector(".logo small").hidden = true;
+  $("#footText").textContent = BRAND.NETWORK
+    ? `${BRAND.MARKET} is part of ${BRAND.NETWORK}, a student-run network of campus marketplaces. Not affiliated with or endorsed by ${BRAND.SCHOOL_FULL}.`
+    : `${BRAND.MARKET} is a student-run project and is not affiliated with or endorsed by ${BRAND.SCHOOL_FULL}.`;
+  $("#email").placeholder = `yourname@${CONFIG.ALLOWED_DOMAIN}`;
+  document.documentElement.style.setProperty("--garnet", BRAND.ACCENT);
+  document.documentElement.style.setProperty("--garnet-2", BRAND.ACCENT_HOVER);
+}
+
+function showReturnedAuthError(){
+  const params = new URLSearchParams(location.hash.slice(1) + "&" + location.search.slice(1));
+  const desc = params.get("error_description");
+  if (!desc) return;
+  const msg = $("#authMsg"); msg.hidden = false; msg.className = "msg err";
+  msg.textContent = /only @|database error|saving new user/i.test(desc)
+    ? `That account can't join. Choose your @${CONFIG.ALLOWED_DOMAIN} Google account.`
+    : desc;
+  history.replaceState(null, "", location.pathname);
+}
+
+(async function start(){
+  applyBrand();
+  showReturnedAuthError();
+  const linkParams = new URLSearchParams(location.search);
+  wire();
+  if (DEMO) { api = demoApi(); $("#demoNote").hidden = false; }
+  else {
+    try { await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"); api = supaApi(); }
+    catch { document.body.insertAdjacentHTML("afterbegin", '<div class="msg err" style="margin:12px">Couldn\'t load the backend library. Check your connection.</div>'); return; }
+  }
+  if (linkParams.get("token_hash")){
+    try { await api.verifyLink(linkParams.get("token_hash"), linkParams.get("type")); }
+    catch(err){ const msg = $("#authMsg"); msg.hidden = false; msg.className = "msg err"; msg.textContent = "That sign-in link has expired or was already used. Request a new one below."; }
+    history.replaceState(null, "", location.pathname);
+  }
+  api.onAuth(async u => {
+    if (u && !isUnion(u.email)) { await api.signOut(); return; } // belt and braces: server also enforces
+    const changed = (u?.id) !== (state.user?.id);
+    state.user = u;
+    if (u && changed){ state.admin = await api.isAdmin(); await refresh(); }
+    else { if (!u){ state.admin = false; state.reports = []; state.view = "browse"; } render(); }
+  });
+  state.user = await api.session();
+  if (state.user && !isUnion(state.user.email)) { await api.signOut(); state.user = null; }
+  if (state.user){ state.admin = await api.isAdmin(); await refresh(); } else render();
+})();
+</script>
+</body>
+</html>

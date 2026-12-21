@@ -482,6 +482,7 @@ const CONFIG = {
   SUPABASE_URL: "https://gbvvubvybdqkocsvupsr.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_gPKJau9Q79x6AhyHsHRhfA_KCesHWwx",
   ALLOWED_DOMAIN: "skidmore.edu",
+  CAMPUS: "skidmore",          // this site's campus code in the shared Student Markets database
   EXTRA_MEMBERS: ["rodriguz@union.edu"],   // non-Skidmore addresses allowed in (moderators); must also be in the admins table
   FEEDBACK_EMAIL: "thegarnetmarket@gmail.com",
   FEEDBACK_DIRECT: false,    // true = send feedback from the form (needs the send-feedback Edge Function); false = open a Gmail draft
@@ -629,14 +630,14 @@ function supaApi(){
     async listReports(){
       const { data, error } = await sb.from("reports").select("*, listings(*)").eq("status","open").order("created_at",{ascending:false});
       if (error) throw error;
-      return data.map(r => ({ ...r, listing: r.listings })).filter(r => r.listing);
+      return data.map(r => ({ ...r, listing: r.listings })).filter(r => r.listing && r.listing.campus === CONFIG.CAMPUS);
     },
     async resolveReports(listing_id){
       const { error } = await sb.from("reports").update({ status:"resolved" }).eq("listing_id", listing_id).eq("status","open");
       if (error) throw error;
     },
     async list(){
-      const { data, error } = await sb.from("listings").select("*").order("created_at",{ascending:false}).limit(500);
+      const { data, error } = await sb.from("listings").select("*").eq("campus", CONFIG.CAMPUS).order("created_at",{ascending:false}).limit(500);
       if (error) throw error; return data;
     },
     async create(item, blobs){
@@ -651,7 +652,7 @@ function supaApi(){
         await bucket().upload(`${base}_t.jpg`, thumb, opts);                     // small version for the grid; full photo is the fallback
         photos.push(bucket().getPublicUrl(`${base}.jpg`).data.publicUrl);
       }
-      const { data, error } = await sb.from("listings").insert({ ...item, photos }).select().single();
+      const { data, error } = await sb.from("listings").insert({ ...item, photos, campus: CONFIG.CAMPUS }).select().single();
       if (error) throw error; return data;
     },
     async update(id, patch){
